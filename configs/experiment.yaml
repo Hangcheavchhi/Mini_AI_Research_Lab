@@ -1,0 +1,25 @@
+experiment:
+  name: credit_card_fraud_baseline
+  random_state: 42
+
+dataset:
+  path: data/raw/creditcard.csv
+  target: Class
+  test_size: 0.2
+
+validation:
+  method: stratified_kfold
+  folds: 5
+
+models:
+  - logistic_regression
+  - random_forest
+  - xgboost
+
+metrics:
+  - accuracy
+  - precision
+  - recall
+  - f1
+  - roc_auc
+  - pr_auc
